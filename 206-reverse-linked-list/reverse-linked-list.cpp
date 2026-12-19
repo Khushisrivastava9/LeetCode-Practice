@@ -10,15 +10,16 @@
  */
 class Solution {
 public:
-ListNode* revers(ListNode* temp,ListNode* pre){
-    if(temp==NULL) return pre;
-    ListNode* forw=temp->next;
-    temp->next=pre;
-    return revers(forw,temp);
-}
     ListNode* reverseList(ListNode* head) {
-        ListNode* temp=head;
-        ListNode* pre=NULL;
-        return revers(temp,pre);
+        if(head==NULL || head->next==NULL) return head;
+        ListNode* prev=NULL;
+        ListNode* curr=head;
+        while(curr!=NULL){
+            ListNode* forw=curr->next;
+            curr->next=prev;
+            prev=curr;
+            curr=forw;
+        }
+        return prev;
     }
 };
